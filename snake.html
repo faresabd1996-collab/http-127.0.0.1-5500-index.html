@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>لعبة الدودة</title>
+<link rel="stylesheet" href="script.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="game-card">
+  <header class="game-header">
+    <a class="back-link" href="index.html">العودة إلى الملف الشخصي</a>
+    <h1>لعبة الدودة</h1>
+    <p>اجمع الطعام، وتجنب الاصطدام بالجدران أو بنفسك.</p>
+  </header>
+
+  <section class="scoreboard" aria-label="نتيجة اللعبة">
+    <div class="score-box">
+      <span>النتيجة</span>
+      <strong id="score">٠</strong>
+    </div>
+    <p id="game-status" aria-live="polite">اضغط «ابدأ اللعب» للبدء</p>
+  </section>
+
+  <canvas
+    id="game-board"
+    width="400"
+    height="400"
+    aria-label="لوحة لعبة الدودة. استخدم الأسهم أو WASD للتحريك."
+    aria-describedby="game-status"></canvas>
+
+  <div class="game-actions">
+    <button id="start-btn" type="button">ابدأ اللعب</button>
+    <button id="pause-btn" type="button" disabled>إيقاف مؤقت</button>
+  </div>
+
+  <div class="direction-pad" aria-label="أزرار اتجاه الحركة">
+    <button type="button" data-direction="up" aria-label="تحرك للأعلى">▲</button>
+    <div class="direction-row">
+      <button type="button" data-direction="left" aria-label="تحرك لليسار">◀</button>
+      <button type="button" data-direction="down" aria-label="تحرك للأسفل">▼</button>
+      <button type="button" data-direction="right" aria-label="تحرك لليمين">▶</button>
+    </div>
+  </div>
+
+  <p class="keyboard-hint">التحكم: الأسهم أو WASD — ويمكنك استخدام الأزرار على الشاشة.</p>
+</main>
+</body>
+</html>

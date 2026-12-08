@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إرسال دعوة</title>
+<style>
+:root {
+  color-scheme: light;
+  --background: #edf5ff;
+  --card: rgba(255, 255, 255, 0.94);
+  --text: #172033;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --border: #dbe3f0;
+  --shadow: 0 24px 60px rgba(55, 78, 120, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.16), transparent 28rem),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.16), transparent 28rem),
+    var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+main {
+  width: min(480px, 100%);
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+}
+
+.intro {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(99, 102, 241, 0.18);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 24px 20px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>إرسال دعوة</h1>
+  <p class="intro">اكتب بيانات الشخص ومحتوى الرسالة.</p>
+  <form>
+    <div class="field">
+      <label for="invite-name">الاسم</label>
+      <input id="invite-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="invite-phone">رقم الهاتف</label>
+      <input id="invite-phone" name="phone" type="tel" autocomplete="tel" required>
+    </div>
+    <div class="field">
+      <label for="invite-message">محتوى الرسالة</label>
+      <textarea id="invite-message" name="message" required></textarea>
+    </div>
+  </form>
+  <a class="back-link" href="index.html">العودة إلى الملف الشخصي</a>
+</main>
+</body>
+</html>
